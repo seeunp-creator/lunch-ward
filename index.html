@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>"아무거나" 병동 - 점심 망설임 거짓말 탐지기</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- 상단 거짓말 탐지기 헤더 -->
+    <header class="monitor-header">
+      <div class="rec-badge"><span class="dot"></span> REC // POLYGRAPH v3.0</div>
+      <div class="ecg-wrapper">
+        <svg viewBox="0 0 300 40" class="ecg-line">
+          <polyline id="ecg-poly" fill="none" stroke="#00ff88" stroke-width="2"
+            points="0,20 40,20 50,10 60,30 70,5 80,35 90,20 150,20 160,12 170,28 180,20 300,20" />
+        </svg>
+      </div>
+    </header>
+
+    <!-- 1. 시작 화면 -->
+    <section id="start-screen" class="screen active">
+      <div class="ward-tag">중증 결정장애 격리시설</div>
+      <h1>〈"아무거나" 병동〉</h1>
+      <p class="subtitle">
+        "아무거나 먹자"고 해놓고 다 거절하는 당신을 위한<br />
+        <strong>밀리초(ms) 단위 무의식 심리 취조기</strong>
+      </p>
+      <div class="rules-box">
+        <p><strong>[취조 규칙]</strong></p>
+        <ul>
+          <li>20종 메뉴 중 무작위 <strong>12개</strong>가 2초 간격으로 등장합니다.</li>
+          <li>안 땡기는 메뉴는 즉시 <strong>[PASS]</strong>로 쳐내세요.</li>
+          <li><strong>반응 지연 시간 · 커서 떨림 · 시간 초과</strong>를 합산해 본심을 적발하고, 마지막에 <strong>TOP 3 월드컵</strong>으로 최종 확정합니다.</li>
+        </ul>
+      </div>
+      <button id="start-btn" class="btn-primary">취조실 입장하기</button>
+    </section>
+
+    <!-- 1-2. 3초 준비 카운트다운 화면 -->
+    <section id="countdown-screen" class="screen">
+      <div class="ward-tag">거짓말 탐지 센서 영점 조절 중</div>
+      <p class="countdown-guide">손가락을 <strong>PASS 버튼</strong> 또는 <strong>스페이스바</strong> 위에 올리세요</p>
+      <div id="countdown-number" class="countdown-number">3</div>
+      <p class="countdown-sub">3초 후 첫 번째 메뉴가 즉시 투하됩니다...</p>
+    </section>
+
+    <!-- 2. 취조 진행 화면 -->
+    <section id="game-screen" class="screen">
+      <div class="status-bar">
+        <span id="progress-text">취조 문항 1 / 12</span>
+        <span id="live-metrics">망설임: 0.00s | 떨림: 0px</span>
+      </div>
+
+      <div class="timer-bar-bg">
+        <div id="timer-bar" class="timer-bar-fill"></div>
+      </div>
+
+      <div id="menu-card" class="menu-card">
+        <div id="menu-emoji" class="emoji">🥘</div>
+        <h2 id="menu-name">제육볶음</h2>
+        <p id="menu-desc" class="menu-sub">빨간 양념과 불향의 유혹</p>
+      </div>
+
+      <button id="pass-btn" class="btn-pass">
+        PASS (안 땡김) <span class="shortcut">[Spacebar]</span>
+      </button>
+    </section>
+
+    <!-- 3. 최종 진단서 화면 -->
+    <section id="result-screen" class="screen">
+      <div class="receipt">
+        <div class="receipt-header">
+          <p class="stamp">진단 확정 // 거짓말 탐지 완료</p>
+          <h2>"아무거나" 병동 소견서</h2>
+          <p id="diag-date" class="meta-text"></p>
+        </div>
+
+        <div class="verdict-box">
+          <span class="verdict-label">무의식이 지목한 1순위 진범</span>
+          <div class="winner-row">
+            <span id="winner-emoji" class="winner-emoji">🥘</span>
+            <span id="winner-name" class="winner-name">제육볶음</span>
+          </div>
+          <p id="roast-text" class="roast-text"></p>
+
+          <!-- 정밀 분석 수치 그리드 -->
+          <div id="analysis-breakdown" class="analysis-grid"></div>
+        </div>
+
+        <div class="ranking-box">
+          <h3>📊 무의식 갈망 지수 TOP 3 (시간 + 떨림 합산)</h3>
+          <ul id="ranking-list"></ul>
+        </div>
+
+        <div class="action-buttons">
+          <button id="worldcup-btn" class="btn-worldcup">🏆 TOP 3 이상형 월드컵으로 최종 결정하기</button>
+          <button id="copy-btn" class="btn-secondary">📋 단톡방에 진단서 공유하기</button>
+          <button id="restart-btn" class="btn-outline">🔄 처음부터 재검사 받기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TOP 3 이상형 월드컵 화면 -->
+    <section id="worldcup-screen" class="screen">
+      <div id="wc-round-badge" class="ward-tag">준결승전 (2위 vs 3위)</div>
+      <h2 id="wc-title" class="wc-title">최종 결승 진출전을 선택하세요</h2>
+      <p id="wc-subtitle" class="subtitle">1위 메뉴와 맞붙을 도전자를 고르세요</p>
+
+      <!-- 대결 카드 영역 -->
+      <div id="wc-arena" class="wc-arena"></div>
+
+      <!-- 월드컵 최종 우승 결과 영역 -->
+      <div id="wc-champion-box" class="wc-champion-box" style="display: none;">
+        <div class="receipt">
+          <div class="receipt-header">
+            <p class="stamp">최종 합의 완료 // 번복 불가</p>
+            <h2>오늘의 최종 점심 판결문</h2>
+          </div>
+          <div class="verdict-box" style="text-align: center;">
+            <span class="verdict-label">무의식 탐지 + 의식적 선택 최종 승자</span>
+            <div class="winner-row" style="justify-content: center;">
+              <span id="champ-emoji" class="winner-emoji">🥘</span>
+              <span id="champ-name" class="winner-name">제육볶음</span>
+            </div>
+            <p id="champ-comment" class="roast-text" style="text-align: left;"></p>
+          </div>
+          <button id="wc-copy-btn" class="btn-primary" style="margin-bottom: 10px;">📋 최종 결정 메뉴 단톡방 공유하기</button>
+          <button id="wc-restart-btn" class="btn-outline">🔄 처음부터 다시 취조받기</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
