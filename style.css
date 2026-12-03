@@ -511,3 +511,28 @@ button:active {
   font-weight: 900;
   color: #ff4d4d;
 }
+/* 첫 화면 제작팀 크레딧 */
+.team-credit {
+  margin-top: 20px;
+  padding: 12px 16px;
+  background: #0d1118;
+  border: 1px solid #222b3a;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.team-name {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #00ff88;
+  letter-spacing: 0.5px;
+}
+
+.team-members {
+  font-size: 13px;
+  font-weight: 500;
+  color: #9ba7b8;
+}
