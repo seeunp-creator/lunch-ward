@@ -438,12 +438,6 @@ restartBtn.addEventListener("click", beginSessionWithCountdown);
 worldcupBtn.addEventListener("click", startTop3WorldCup);
 wcRestartBtn.addEventListener("click", beginSessionWithCountdown);
 
-document.addEventListener("keydown", (e) => {
-  if (e.code === "Space" && gameScreen.classList.contains("active")) {
-    e.preventDefault();
-    recordChoice(false);
-  }
-});
 
 // 결과 공유하기 (진단서)
 copyBtn.addEventListener("click", () => {
